@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings & Data Export • Shree Lakshmi Provision Store</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- TOP NAVIGATION -->
+        <header class="top-nav">
+            <div class="nav-brand">
+                <div class="brand-logo">
+                    <span class="logo-mic">⚙️</span>
+                </div>
+                <div class="brand-info">
+                    <div class="brand-title-row">
+                        <h1 class="brand-name">VyapaarVoice</h1>
+                        <span class="version-tag">CONFIG</span>
+                    </div>
+                    <p class="brand-sub">ವ್ಯವಸ್ಥೆ ಮತ್ತು ರಫ್ತು • Settings & Data Export</p>
+                </div>
+            </div>
+
+            <!-- Merchant Store Details -->
+            <div class="store-badge">
+                <div class="store-icon">🏪</div>
+                <div class="store-meta">
+                    <span class="store-name" id="navShopName">Shree Lakshmi Provision Store</span>
+                    <span class="store-loc" id="navShopLoc">📍 Mysuru, Karnataka</span>
+                </div>
+            </div>
+
+            <!-- Page Navigation Tabs -->
+            <nav class="nav-links">
+                <a href="/" class="nav-tab">🎙️ Dashboard</a>
+                <a href="/customers" class="nav-tab">👥 Customers & Khata</a>
+                <a href="/inventory" class="nav-tab">📦 Inventory</a>
+                <a href="/settings" class="nav-tab active">⚙️ Settings</a>
+            </nav>
+
+            <!-- System Connectivity Status -->
+            <div class="sys-status" id="systemStatus">
+                <span class="status-dot"></span>
+                <span class="status-text" id="statusText">Port 3000 • Online</span>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT CONTAINER -->
+        <main class="main-container" style="max-width: 960px;">
+
+            <!-- 1. SHOP PROFILE SECTION -->
+            <section class="settings-card">
+                <div class="settings-card-header">
+                    <h2>🏪 Shop Profile (ಅಂಗಡಿ ವಿವರಗಳು)</h2>
+                    <p>Customize store details displayed on customer invoices, dashboard, and voice reports.</p>
+                </div>
+
+                <form id="shopProfileForm" onsubmit="return false;">
+                    <div class="form-row" style="display: flex; gap: 16px; flex-wrap: wrap;">
+                        <div class="input-form-group" style="flex: 1; min-width: 250px;">
+                            <label for="settingShopName">Shop Name *</label>
+                            <input type="text" id="settingShopName" class="form-input" value="Shree Lakshmi Provision Store" required>
+                        </div>
+                        <div class="input-form-group" style="flex: 1; min-width: 250px;">
+                            <label for="settingOwnerName">Owner Name</label>
+                            <input type="text" id="settingOwnerName" class="form-input" value="Mithun Chawan">
+                        </div>
+                    </div>
+
+                    <div class="form-row" style="display: flex; gap: 16px; flex-wrap: wrap;">
+                        <div class="input-form-group" style="flex: 1; min-width: 250px;">
+                            <label for="settingPhone">Merchant Contact Phone</label>
+                            <input type="tel" id="settingPhone" class="form-input" value="9845012345">
+                        </div>
+                        <div class="input-form-group" style="flex: 1; min-width: 250px;">
+                            <label for="settingAddress">Store Address</label>
+                            <input type="text" id="settingAddress" class="form-input" value="Gandhi Bazaar, Mysuru, Karnataka">
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 14px; display: flex; justify-content: flex-end;">
+                        <button type="button" class="btn-primary" id="saveShopProfileBtn">Save Profile</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- 2. LANGUAGE & VOICE PREFERENCES -->
+            <section class="settings-card">
+                <div class="settings-card-header">
+                    <h2>🗣️ Language & Voice Assistant Preferences</h2>
+                    <p>Configure speech recognition language and text-to-speech audio feedback parameters.</p>
+                </div>
+
+                <!-- Language Selection -->
+                <div class="input-form-group" style="margin-bottom: 20px;">
+                    <label for="settingLanguage">Default Assistant Language</label>
+                    <select id="settingLanguage" class="form-input">
+                        <option value="kn-IN">ಕನ್ನಡ (Kannada - Mysuru / Bengaluru dialect)</option>
+                        <option value="kanglish">Kanglish (Kannada in English script)</option>
+                        <option value="en-IN">Indian English (ಕರ್ನಾಟಕ / Indian English)</option>
+                        <option value="hi-IN">हिन्दी (Hindi)</option>
+                    </select>
+                </div>
+
+                <!-- Microphone Status -->
+                <div class="preview-breakdown-card" style="margin-bottom: 20px;">
+                    <div class="preview-row">
+                        <span class="row-label">Microphone Hardware Permission:</span>
+                        <span class="row-val font-semibold" id="micPermissionStatus">Checking permission...</span>
+                    </div>
+                    <div class="preview-row">
+                        <span class="row-label">Web Speech API Support:</span>
+                        <span class="row-val font-semibold" id="speechApiStatus">Checking browser...</span>
+                    </div>
+                    <div style="margin-top: 8px;">
+                        <button type="button" class="btn-table-action" id="testMicBtn" style="padding: 6px 14px;">🎙️ Request / Test Microphone</button>
+                    </div>
+                </div>
+
+                <!-- Voice Feedback Controls -->
+                <div class="form-row" style="display: flex; gap: 16px; flex-wrap: wrap;">
+                    <div class="input-form-group" style="flex: 1; min-width: 250px;">
+                        <label for="voiceRateSlider">Speech Speed (Rate: <span id="valVoiceRate">1.0</span>x)</label>
+                        <input type="range" id="voiceRateSlider" min="0.7" max="1.3" step="0.05" value="1.0" class="form-input" style="padding: 4px;">
+                    </div>
+                    <div class="input-form-group" style="flex: 1; min-width: 250px;">
+                        <label for="voicePitchSlider">Speech Pitch (Pitch: <span id="valVoicePitch">1.0</span>)</label>
+                        <input type="range" id="voicePitchSlider" min="0.8" max="1.2" step="0.05" value="1.0" class="form-input" style="padding: 4px;">
+                    </div>
+                </div>
+
+                <div class="input-form-group" style="margin-top: 10px;">
+                    <label for="voiceSelectDropdown">Browser Voice Synthesizer</label>
+                    <select id="voiceSelectDropdown" class="form-input">
+                        <option value="">Default System Voice</option>
+                    </select>
+                </div>
+
+                <div style="margin-top: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                    <button type="button" class="btn-table-action" id="btnTestVoiceAudio" style="padding: 8px 16px;">🔊 Test Spoken Voice</button>
+                    <button type="button" class="btn-primary" id="saveVoiceSettingsBtn">Save Voice Settings</button>
+                </div>
+            </section>
+
+            <!-- 3. DATA EXPORT (CSV DOWNLOADS) -->
+            <section class="settings-card">
+                <div class="settings-card-header">
+                    <h2>📥 Business Data Export (CSV)</h2>
+                    <p>Download complete records for accounting, CA audits, tax filing, or backup in standard CSV format.</p>
+                </div>
+
+                <div class="export-btn-group">
+                    <!-- Export Transactions -->
+                    <a href="/api/export/transactions" class="export-card-btn" download>
+                        <div class="export-icon">🧾</div>
+                        <div class="export-meta">
+                            <h4>Export Transactions</h4>
+                            <p>All sales, expenses, and repayment receipts.</p>
+                        </div>
+                    </a>
+
+                    <!-- Export Customers -->
+                    <a href="/api/export/customers" class="export-card-btn" download>
+                        <div class="export-icon">👥</div>
+                        <div class="export-meta">
+                            <h4>Export Khata Ledger</h4>
+                            <p>Customers, contact numbers, and balances.</p>
+                        </div>
+                    </a>
+
+                    <!-- Export Products -->
+                    <a href="/api/export/products" class="export-card-btn" download>
+                        <div class="export-icon">📦</div>
+                        <div class="export-meta">
+                            <h4>Export Inventory</h4>
+                            <p>Product quantities, prices, and stock values.</p>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- 4. DANGER ZONE / DATA RESET & SESSION EXIT -->
+            <section class="settings-card" style="border-color: rgba(244, 63, 94, 0.35); background: rgba(244, 63, 94, 0.04);">
+                <div class="settings-card-header">
+                    <h2 style="color: #fb7185;">⚠️ Danger Zone & Prototype Reset</h2>
+                    <p>Reset prototype data back to clean baseline or conclude your testing demo session.</p>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+                    <div>
+                        <strong style="color: var(--text-white); font-size: 0.95rem; display: block;">Reset Demo Data to Initial Baseline</strong>
+                        <span style="color: var(--text-muted); font-size: 0.85rem;">Clears temporary test transactions and restores default store baseline.</span>
+                    </div>
+                    <button type="button" class="btn-confirm" id="btnOpenResetModal" style="background: #e11d48;">
+                        Reset Data
+                    </button>
+                </div>
+
+                <hr style="border: 0; border-top: 1px solid rgba(255, 255, 255, 0.08); margin: 20px 0;">
+
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+                    <div>
+                        <strong style="color: var(--text-white); font-size: 0.95rem; display: block;">Demo Session Exit</strong>
+                        <span style="color: var(--text-muted); font-size: 0.85rem;">Clears client-side cache and returns to clean dashboard state.</span>
+                    </div>
+                    <button type="button" class="btn-cancel" id="btnExitDemoSession">
+                        Exit Session
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- RESET DATA CONFIRMATION MODAL -->
+        <div class="modal-overlay" id="resetModalOverlay">
+            <div class="confirm-modal-card" style="max-width: 480px;">
+                <div class="modal-header">
+                    <div class="modal-title-row">
+                        <span class="modal-icon" style="color: #fb7185;">⚠️</span>
+                        <h3>Confirm Account Data Reset</h3>
+                    </div>
+                    <button type="button" class="modal-close-btn" id="closeResetModal">&times;</button>
+                </div>
+
+                <div class="modal-body">
+                    <p style="color: var(--text-white); margin-bottom: 12px;">This will reset transactions and restore baseline balances for Shree Lakshmi Provision Store.</p>
+                    <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 16px;">To prevent accidental reset, please type <strong>RESET</strong> in capital letters below:</p>
+                    
+                    <div class="input-form-group">
+                        <input type="text" id="resetConfirmInput" class="form-input" placeholder="Type RESET to confirm" autocomplete="off">
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancel" id="cancelResetBtn">Cancel</button>
+                    <button type="button" class="btn-confirm" id="confirmResetBtn" style="background: #e11d48;" disabled>Confirm Reset</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TOAST NOTIFICATION CONTAINER -->
+        <div class="toast-container" id="toastContainer"></div>
+    </div>
+
+    <!-- Settings Controller Script -->
+    <script src="/static/js/settings.js"></script>
+</body>
+</html>

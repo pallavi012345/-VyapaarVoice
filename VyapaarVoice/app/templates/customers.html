@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer & Udhari Management • Shree Lakshmi Provision Store</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- TOP NAVIGATION -->
+        <header class="top-nav">
+            <div class="nav-brand">
+                <div class="brand-logo">
+                    <span class="logo-mic">👥</span>
+                </div>
+                <div class="brand-info">
+                    <div class="brand-title-row">
+                        <h1 class="brand-name">VyapaarVoice</h1>
+                        <span class="version-tag">KHATA</span>
+                    </div>
+                    <p class="brand-sub">ಗ್ರಾಹಕರ ಉಧಾರಿ ಖಾತೆ • Customer & Credit Ledger</p>
+                </div>
+            </div>
+
+            <!-- Merchant Store Details -->
+            <div class="store-badge">
+                <div class="store-icon">🏪</div>
+                <div class="store-meta">
+                    <span class="store-name">Shree Lakshmi Provision Store</span>
+                    <span class="store-loc">📍 Mysuru, Karnataka</span>
+                </div>
+            </div>
+
+            <!-- Page Navigation Tabs -->
+            <nav class="nav-links">
+                <a href="/" class="nav-tab">🎙️ Dashboard</a>
+                <a href="/customers" class="nav-tab active">👥 Customers & Khata</a>
+                <a href="/inventory" class="nav-tab">📦 Inventory</a>
+                <a href="/settings" class="nav-tab">⚙️ Settings</a>
+            </nav>
+
+            <!-- System Connectivity Status -->
+            <div class="sys-status" id="systemStatus">
+                <span class="status-dot"></span>
+                <span class="status-text" id="statusText">Port 3000 • Online</span>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-dashboard">
+            <!-- UDHARI METRICS GRID -->
+            <section class="stats-grid">
+                <!-- Total Credit Given -->
+                <div class="stat-card stat-sales">
+                    <div class="stat-header">
+                        <span class="stat-icon">💳</span>
+                        <span class="stat-badge badge-amber">Total Udhari</span>
+                    </div>
+                    <div class="stat-body">
+                        <span class="stat-title">Total Credit Given</span>
+                        <h2 class="stat-value" id="valTotalCreditGiven">₹0.00</h2>
+                    </div>
+                    <div class="stat-footer">
+                        <span class="stat-sub">ಒಟ್ಟು ಸಾಲ • Cumulative credit extended</span>
+                    </div>
+                </div>
+
+                <!-- Total Repayment Received -->
+                <div class="stat-card stat-expenses">
+                    <div class="stat-header">
+                        <span class="stat-icon">💰</span>
+                        <span class="stat-badge badge-teal">Total Repaid</span>
+                    </div>
+                    <div class="stat-body">
+                        <span class="stat-title">Total Repayment Received</span>
+                        <h2 class="stat-value" id="valTotalRepaid">₹0.00</h2>
+                    </div>
+                    <div class="stat-footer">
+                        <span class="stat-sub">ವಾಪಸ್ ಬಂದಿದ್ದು • Cumulative debt settled</span>
+                    </div>
+                </div>
+
+                <!-- Net Outstanding Balance -->
+                <div class="stat-card stat-credit">
+                    <div class="stat-header">
+                        <span class="stat-icon">⚠️</span>
+                        <span class="stat-badge badge-rose">Net Outstanding</span>
+                    </div>
+                    <div class="stat-body">
+                        <span class="stat-title">Net Outstanding Balance</span>
+                        <h2 class="stat-value" id="valNetOutstanding">₹0.00</h2>
+                    </div>
+                    <div class="stat-footer">
+                        <span class="stat-sub">ಬಾಕಿ ಮೊತ್ತ • Credit Given - Repayments</span>
+                    </div>
+                </div>
+
+                <!-- Customers Pending -->
+                <div class="stat-card stat-tx">
+                    <div class="stat-header">
+                        <span class="stat-icon">👥</span>
+                        <span class="stat-badge badge-green">Customers</span>
+                    </div>
+                    <div class="stat-body">
+                        <span class="stat-title">Pending Payment</span>
+                        <h2 class="stat-value" id="valPendingCustomers">0 / 0</h2>
+                    </div>
+                    <div class="stat-footer">
+                        <span class="stat-sub">ಗ್ರಾಹಕರು • Customers with active credit</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CUSTOMER MANAGEMENT TOOLBAR & TABLE -->
+            <section class="recent-tx-section">
+                <div class="section-header-row">
+                    <div class="section-title-wrap">
+                        <span class="section-icon">📒</span>
+                        <div>
+                            <h3 class="section-title">Customer Khata Registry</h3>
+                            <p class="section-subtitle">Manage customer profiles, credit limits, and passbook entries</p>
+                        </div>
+                    </div>
+                    <div class="toolbar-actions">
+                        <button type="button" class="btn-primary" id="openAddCustomerBtn">
+                            <span>+ Add New Customer</span>
+                        </button>
+                        <button type="button" class="refresh-btn" id="refreshCustomersBtn" title="Refresh Registry">🔄 Refresh</button>
+                    </div>
+                </div>
+
+                <!-- Live Search Bar -->
+                <div class="search-bar-wrap">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="customerSearchInput" class="customer-search-input" placeholder="Search by customer name, Kannada name, or phone number...">
+                    <button type="button" class="clear-search-btn" id="clearSearchBtn" style="display: none;">&times;</button>
+                </div>
+
+                <!-- Customers Table -->
+                <div class="tx-table-card">
+                    <div class="table-responsive">
+                        <table class="tx-table">
+                            <thead>
+                                <tr>
+                                    <th>Customer Details</th>
+                                    <th>Phone / Address</th>
+                                    <th>Total Credit</th>
+                                    <th>Total Paid</th>
+                                    <th>Outstanding Balance</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customersTableBody">
+                                <tr>
+                                    <td colspan="6" class="empty-cell">Loading customer khata registry...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="app-footer">
+            <p>VyapaarVoice • Customer & Khata Management • Shree Lakshmi Provision Store, Mysuru • Port 3000</p>
+        </footer>
+    </div>
+
+    <!-- ADD / EDIT CUSTOMER MODAL -->
+    <div class="modal-overlay" id="customerModalOverlay">
+        <div class="confirm-modal-card">
+            <div class="modal-header">
+                <div class="modal-title-row">
+                    <span class="modal-icon">👤</span>
+                    <h3 id="customerModalTitle">Add New Customer</h3>
+                </div>
+                <button type="button" class="modal-close-btn" id="closeCustomerModalBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="custFormId">
+                <div class="edit-field">
+                    <label>Customer Name (English) *:</label>
+                    <input type="text" id="custFormName" class="edit-input" placeholder="e.g. Ramesh Kumar" required>
+                </div>
+                <div class="edit-field">
+                    <label>Kannada Name (ಕನ್ನಡ ಹೆಸರು - Optional):</label>
+                    <input type="text" id="custFormKannada" class="edit-input" placeholder="e.g. ರಮೇಶ್ ಕುಮಾರ್">
+                </div>
+                <div class="edit-field">
+                    <label>Phone Number:</label>
+                    <input type="tel" id="custFormPhone" class="edit-input" placeholder="e.g. 9845012345">
+                </div>
+                <div class="edit-field">
+                    <label>Address / Landmark:</label>
+                    <input type="text" id="custFormAddress" class="edit-input" placeholder="e.g. Gandhi Bazaar, Shop #12">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-cancel" id="cancelCustomerModalBtn">CANCEL</button>
+                <button type="button" class="btn-confirm" id="saveCustomerModalBtn">
+                    <span>SAVE CUSTOMER</span>
+                    <span class="btn-arrow">✓</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- QUICK PAYMENT / CREDIT MODAL -->
+    <div class="modal-overlay" id="paymentModalOverlay">
+        <div class="confirm-modal-card">
+            <div class="modal-header">
+                <div class="modal-title-row">
+                    <span class="modal-icon" id="paymentModalIcon">💵</span>
+                    <h3 id="paymentModalTitle">Record Customer Repayment</h3>
+                </div>
+                <button type="button" class="modal-close-btn" id="closePaymentModalBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="payCustId">
+                <input type="hidden" id="payActionType"> <!-- REPAY or CREDIT -->
+                
+                <div class="preview-breakdown-card">
+                    <div class="preview-row">
+                        <span class="row-label">Customer Name:</span>
+                        <span class="row-val font-semibold" id="payCustName">Ramesh Kumar</span>
+                    </div>
+                    <div class="preview-row highlight-amount-row">
+                        <span class="row-label">Current Outstanding Balance:</span>
+                        <span class="row-val amount-accent" id="payCustCurrBalance">₹500.00</span>
+                    </div>
+                </div>
+
+                <div class="edit-field">
+                    <label id="payAmountLabel">Repayment Amount (₹) *:</label>
+                    <input type="number" step="any" id="payAmountInput" class="edit-input font-bold-input" placeholder="Enter amount in ₹..." required>
+                </div>
+                <div class="edit-field">
+                    <label>Note / Description:</label>
+                    <input type="text" id="payDescriptionInput" class="edit-input" placeholder="e.g. Cash repayment, GPay, partial payment...">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-cancel" id="cancelPaymentModalBtn">CANCEL</button>
+                <button type="button" class="btn-confirm" id="confirmPaymentModalBtn">
+                    <span id="confirmPaymentBtnText">CONFIRM PAYMENT</span>
+                    <span class="btn-arrow">✓</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CUSTOMER PASSBOOK / LEDGER MODAL -->
+    <div class="modal-overlay" id="passbookModalOverlay">
+        <div class="confirm-modal-card modal-wide">
+            <div class="modal-header">
+                <div class="modal-title-row">
+                    <span class="modal-icon">📜</span>
+                    <h3 id="passbookCustName">Customer Passbook</h3>
+                </div>
+                <button type="button" class="modal-close-btn" id="closePassbookModalBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- Customer Ledger Overview -->
+                <div class="passbook-summary-grid">
+                    <div class="pass-stat">
+                        <span class="pass-label">Total Credit:</span>
+                        <span class="pass-val text-amber" id="passTotalCredit">₹0.00</span>
+                    </div>
+                    <div class="pass-stat">
+                        <span class="pass-label">Total Paid Back:</span>
+                        <span class="pass-val text-teal" id="passTotalPaid">₹0.00</span>
+                    </div>
+                    <div class="pass-stat">
+                        <span class="pass-label">Current Balance:</span>
+                        <span class="pass-val text-bold" id="passCurrentBalance">₹0.00</span>
+                    </div>
+                </div>
+
+                <!-- Ledger Entries Table -->
+                <div class="tx-table-card">
+                    <div class="table-responsive">
+                        <table class="tx-table">
+                            <thead>
+                                <tr>
+                                    <th>Tx #</th>
+                                    <th>Type</th>
+                                    <th>Description</th>
+                                    <th>Amount</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="passbookTableBody">
+                                <tr>
+                                    <td colspan="5" class="empty-cell">No transactions found for this customer.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-cancel" id="closePassbookBtn">CLOSE PASSBOOK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DELETE CONFIRMATION MODAL -->
+    <div class="modal-overlay" id="deleteModalOverlay">
+        <div class="confirm-modal-card">
+            <div class="modal-header header-warning">
+                <div class="modal-title-row">
+                    <span class="modal-icon">⚠️</span>
+                    <h3>Confirm Customer Removal</h3>
+                </div>
+                <button type="button" class="modal-close-btn" id="closeDeleteModalBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="deleteModalPrompt">Are you sure you want to remove customer <strong id="deleteCustName"></strong> from the Khata registry?</p>
+                <div class="original-speech-box">
+                    <span class="box-label">Data Safety Guarantee:</span>
+                    <p class="speech-quote">All past sales, expenses, and repayment records will be permanently preserved in SQLite for accounting and tax records.</p>
+                </div>
+                <div id="deleteBalanceWarning" style="display: none;" class="alert-box-warning">
+                    ⚠️ <strong>Warning:</strong> This customer still has an outstanding balance of <span id="deleteCustBalanceText"></span>. Deleting them without clearing debt will remove them from pending receivables!
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-cancel" id="cancelDeleteBtn">CANCEL</button>
+                <button type="button" class="btn-confirm btn-danger" id="confirmDeleteBtn">
+                    <span>REMOVE CUSTOMER</span>
+                    <span class="btn-arrow">🗑️</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script for Customer Management -->
+    <script src="/static/js/customers.js"></script>
+</body>
+</html>

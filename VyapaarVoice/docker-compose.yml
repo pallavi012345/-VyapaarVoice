@@ -1,0 +1,13 @@
+services:
+  vyapaarvoice:
+    build: .
+    container_name: vyapaarvoice_app
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - PORT=3000
+      - DATABASE_PATH=/app/data/vyapaarvoice.db
+      - FLASK_ENV=production
+    restart: unless-stopped

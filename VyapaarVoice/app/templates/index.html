@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VyapaarVoice • Shree Lakshmi Provision Store</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- TOP NAVIGATION -->
+        <header class="top-nav">
+            <div class="nav-brand">
+                <div class="brand-logo">
+                    <span class="logo-mic">🎙️</span>
+                </div>
+                <div class="brand-info">
+                    <div class="brand-title-row">
+                        <h1 class="brand-name">VyapaarVoice</h1>
+                        <span class="version-tag">PROTOTYPE</span>
+                    </div>
+                    <p class="brand-sub">ವ್ಯಾಪಾರ ವಾಯ್ಸ್ • Multilingual Merchant Assistant</p>
+                </div>
+            </div>
+
+            <!-- Merchant Store Details -->
+            <div class="store-badge">
+                <div class="store-icon">🏪</div>
+                <div class="store-meta">
+                    <span class="store-name">Shree Lakshmi Provision Store</span>
+                    <span class="store-loc">📍 Mysuru, Karnataka</span>
+                </div>
+            </div>
+
+            <!-- Page Navigation Tabs -->
+            <nav class="nav-links">
+                <a href="/" class="nav-tab active">🎙️ Dashboard</a>
+                <a href="/customers" class="nav-tab">👥 Customers & Khata</a>
+                <a href="/inventory" class="nav-tab">📦 Inventory</a>
+                <a href="/settings" class="nav-tab">⚙️ Settings</a>
+            </nav>
+
+            <!-- System Connectivity Status -->
+            <div class="sys-status" id="systemStatus">
+                <span class="status-dot"></span>
+                <span class="status-text" id="statusText">Port 3000 • Online</span>
+            </div>
+        </header>
+
+        <!-- MAIN DASHBOARD CONTENT -->
+        <main class="main-dashboard">
+            <!-- GREETING & LANGUAGE BAR -->
+            <section class="action-bar-card">
+                <div class="greeting-box">
+                    <span class="greeting-time" id="greetingTime">Namaskara 🙏</span>
+                    <p class="greeting-text">Tap the mic to record a sale, expense, udhari, or repayment.</p>
+                </div>
+
+                <!-- Language Mode Switcher -->
+                <div class="lang-selector-group">
+                    <label class="lang-label">Speech Language:</label>
+                    <div class="lang-pills">
+                        <button type="button" class="lang-pill active" data-lang="kanglish" data-stt="en-IN" id="langKanglish">
+                            <span class="pill-native">Kanglish</span>
+                            <span class="pill-sub">Kannada + English (Roman)</span>
+                        </button>
+                        <button type="button" class="lang-pill" data-lang="kn" data-stt="kn-IN" id="langKn">
+                            <span class="pill-native">ಕನ್ನಡ</span>
+                            <span class="pill-sub">Kannada (kn-IN)</span>
+                        </button>
+                        <button type="button" class="lang-pill" data-lang="en-IN" data-stt="en-IN" id="langEn">
+                            <span class="pill-native">English</span>
+                            <span class="pill-sub">Indian English (en-IN)</span>
+                        </button>
+                        <button type="button" class="lang-pill" data-lang="hi" data-stt="hi-IN" id="langHi">
+                            <span class="pill-native">हिंदी</span>
+                            <span class="pill-sub">Hindi (hi-IN)</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STATS CARDS GRID -->
+            <section class="stats-grid">
+                <!-- Today's Sales -->
+                <div class="stat-card stat-sales">
+                    <div class="stat-header">
+                        <span class="stat-icon">📈</span>
+                        <span class="stat-badge badge-green">Today</span>
+                    </div>
+                    <div class="stat-body">
+                        <span class="stat-title">Today's Sales</span>
+                        <h2 class="stat-value" id="valTodaySales">₹0.00</h2>
+                    </div>
+                    <div class="stat-footer">
+                        <span class="stat-sub">ಮಾರಾಟ • Cash & Verified sales</span>
+                    </div>
+                </div>
+
+                <!-- Today's Expenses -->
+                <div class="stat-card stat-expenses">
+                    <div class="stat-header">
+                        <span class="stat-icon">📉</span>
+                        <span class="stat-badge badge-rose">Expense</span>
+                    </div>
+                    <div class="stat-body">
+                        <span class="stat-title">Today's Expenses</span>
+                        <h2 class="stat-value" id="valTodayExpenses">₹0.00</h2>
+                    </div>
+                    <div class="stat-footer">
+                        <span class="stat-sub">ಖರ್ಚು • Shop bills & sundries</span>
+                    </div>
+                </div>
+
+                <!-- Outstanding Customer Credit (Udhari) -->
+                <div class="stat-card stat-credit">
+                    <div class="stat-header">
+                        <span class="stat-icon">💳</span>
+                        <span class="stat-badge badge-amber">Receivable</span>
+                    </div>
+                    <div class="stat-body">
+                        <span class="stat-title">Customer Credit (Udhari)</span>
+                        <h2 class="stat-value" id="valOutstandingCredit">₹0.00</h2>
+                    </div>
+                    <div class="stat-footer">
+                        <span class="stat-sub">ಉಧಾರಿ • Pending balance (Khata)</span>
+                    </div>
+                </div>
+
+                <!-- Transactions Count -->
+                <div class="stat-card stat-tx">
+                    <div class="stat-header">
+                        <span class="stat-icon">🧾</span>
+                        <span class="stat-badge badge-teal">Verified</span>
+                    </div>
+                    <div class="stat-body">
+                        <span class="stat-title">Total Transactions</span>
+                        <h2 class="stat-value" id="valTxCount">0</h2>
+                    </div>
+                    <div class="stat-footer">
+                        <span class="stat-sub">ಲೆಕ್ಕ • Persistent in SQLite</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VOICE ASSISTANT HERO CARD -->
+            <section class="voice-hero-card">
+                <!-- Status State Pill -->
+                <div class="state-indicator-row">
+                    <div class="state-pill state-ready" id="statePill">
+                        <span class="state-dot"></span>
+                        <span class="state-name" id="stateName">READY</span>
+                    </div>
+                    <span class="state-hint" id="stateHint">Press microphone to begin speaking</span>
+                </div>
+
+                <!-- Microphone Action Area -->
+                <div class="mic-interaction-area">
+                    <div class="mic-ring-container">
+                        <button type="button" class="main-mic-btn" id="mainMicBtn" title="Click to Speak">
+                            <div class="pulse-ring ring-1"></div>
+                            <div class="pulse-ring ring-2"></div>
+                            <div class="mic-glyph">
+                                <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                                    <line x1="12" x2="12" y1="19" y2="22"></line>
+                                </svg>
+                            </div>
+                        </button>
+                    </div>
+
+                    <!-- Dynamic Soundwave Animation (Active when listening) -->
+                    <div class="soundwave-bar-container" id="soundwaveContainer">
+                        <span class="wave-bar"></span>
+                        <span class="wave-bar"></span>
+                        <span class="wave-bar"></span>
+                        <span class="wave-bar"></span>
+                        <span class="wave-bar"></span>
+                        <span class="wave-bar"></span>
+                        <span class="wave-bar"></span>
+                    </div>
+
+                    <div class="mic-caption-group">
+                        <h3 class="mic-primary-label" id="micPrimaryLabel">TAP AND SPEAK</h3>
+                        <p class="mic-secondary-label" id="micSecondaryLabel">ಮಾತನಾಡಿ • Click once to record sentence</p>
+                    </div>
+                </div>
+
+                <!-- Live Transcript Display Box -->
+                <div class="transcript-display-card">
+                    <div class="transcript-card-header">
+                        <span class="transcript-label">Live Spoken Transcript</span>
+                        <span class="detected-lang-badge" id="detectedLangBadge">Waiting for speech...</span>
+                    </div>
+                    <div class="transcript-card-body">
+                        <p class="transcript-text" id="transcriptText">"Speak into the microphone or type below. For example: 'Ramesh ge 500 udhari kotte' or 'ivattu 500 sale aaytu'..."</p>
+                    </div>
+                </div>
+
+                <!-- Fast Demo Test Phrases (Hackathon Showcase) -->
+                <div class="demo-chips-group">
+                    <span class="demo-label">⚡ Quick Demo Test Phrases:</span>
+                    <div class="demo-chips">
+                        <button type="button" class="demo-chip" data-phrase="ivattu 500 sale aaytu">
+                            🛒 ivattu 500 sale aaytu
+                        </button>
+                        <button type="button" class="demo-chip" data-phrase="Ramesh ge 500 udhari kotte">
+                            💳 Ramesh ge 500 udhari kotte
+                        </button>
+                        <button type="button" class="demo-chip" data-phrase="Tea ge 100 rupees kharchu">
+                            ☕ Tea ge 100 rupees kharchu
+                        </button>
+                        <button type="button" class="demo-chip" data-phrase="Ramesh paid back 200 rupees">
+                            💰 Ramesh paid back 200 rupees
+                        </button>
+                        <button type="button" class="demo-chip" data-phrase="No, not 500, 700">
+                            🔄 No, not 500, 700
+                        </button>
+                    </div>
+
+                    <!-- Voice Business Intelligence Quick Queries (Phase 7) -->
+                    <div class="demo-chips-label" style="margin-top: 12px;">
+                        <span>💡 Voice Business Intelligence (ಕೇಳಿ / Ask):</span>
+                    </div>
+                    <div class="demo-chips-container" style="margin-top: 4px;">
+                        <button type="button" class="demo-chip chip-bi" data-phrase="Ivattu eshtu sales aagide?">
+                            📈 Ivattu eshtu sales aagide?
+                        </button>
+                        <button type="button" class="demo-chip chip-bi" data-phrase="What are today's expenses?">
+                            📉 What are today's expenses?
+                        </button>
+                        <button type="button" class="demo-chip chip-bi" data-phrase="Who has pending payments?">
+                            👥 Who has pending payments?
+                        </button>
+                        <button type="button" class="demo-chip chip-bi" data-phrase="Ramesh eshtu baki idane?">
+                            👤 Ramesh eshtu baki idane?
+                        </button>
+                        <button type="button" class="demo-chip chip-bi" data-phrase="Which products have low stock?">
+                            ⚠️ Which products have low stock?
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Manual Input Fallback Bar -->
+                <form class="manual-input-form" id="manualInputForm" onsubmit="return false;">
+                    <div class="input-wrap">
+                        <span class="input-icon">⌨️</span>
+                        <input type="text" id="manualTextInput" class="manual-text-input" placeholder="Speak or type (e.g. Ramesh ge 500 udhari or Ivattu eshtu sales aagide?)..." autocomplete="off">
+                        <button type="button" class="send-action-btn" id="sendManualBtn">Ask / Record</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- VOICE BUSINESS INTELLIGENCE RESULT CARD (PHASE 7) -->
+            <section class="bi-result-card" id="biResultCard" style="display: none;">
+                <div class="bi-card-header">
+                    <div class="bi-title-group">
+                        <span class="bi-badge" id="biQueryTypeBadge">BUSINESS INTELLIGENCE</span>
+                        <h3 id="biMetricTitle">Today's Sales</h3>
+                    </div>
+                    <button type="button" class="bi-close-btn" id="closeBiBtn" title="Dismiss">&times;</button>
+                </div>
+                <div class="bi-card-body">
+                    <div class="bi-spoken-box">
+                        <button type="button" class="bi-speaker-btn" id="biReplayVoiceBtn" title="Click to replay audio">🔊 Listen</button>
+                        <p class="bi-spoken-text" id="biSpokenText">Loading...</p>
+                    </div>
+                    <div class="bi-data-display" id="biDataDisplay">
+                        <span class="bi-stat-highlight" id="biStatHighlight">₹0.00</span>
+                    </div>
+                    <div class="bi-details-container" id="biDetailsContainer">
+                        <!-- Dynamic table or customer list if applicable -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- CONFIRMATION MODAL / TRANSACTION PREVIEW CARD -->
+            <div class="modal-overlay" id="confirmModalOverlay">
+                <div class="confirm-modal-card">
+                    <div class="modal-header">
+                        <div class="modal-title-row">
+                            <span class="modal-icon">⚠️</span>
+                            <h3>Confirm Financial Transaction</h3>
+                        </div>
+                        <button type="button" class="modal-close-btn" id="closeModalBtn">&times;</button>
+                    </div>
+
+                    <div class="modal-body">
+                        <!-- Spoken Voice Confirmation Notice -->
+                        <div class="voice-feedback-banner" id="voiceFeedbackBanner">
+                            <span class="audio-speaker-icon">🔊</span>
+                            <span class="voice-text" id="voiceFeedbackText">"Record ₹500 credit for Ramesh? Please confirm."</span>
+                        </div>
+
+                        <!-- Transaction Breakdown Table -->
+                        <div class="preview-breakdown-card">
+                            <div class="preview-row">
+                                <span class="row-label">Transaction Type:</span>
+                                <span class="row-val"><span class="type-pill" id="previewTxType">CREDIT_GIVEN</span></span>
+                            </div>
+                            <div class="preview-row highlight-amount-row">
+                                <span class="row-label">Amount:</span>
+                                <span class="row-val amount-accent" id="previewAmount">₹500.00</span>
+                            </div>
+                            <div class="preview-row" id="previewCustomerRow">
+                                <span class="row-label">Customer Name:</span>
+                                <span class="row-val font-semibold" id="previewCustomer">Ramesh</span>
+                            </div>
+                            <div class="preview-row">
+                                <span class="row-label">Description:</span>
+                                <span class="row-val" id="previewDescription">Credit given to Ramesh</span>
+                            </div>
+                            <div class="preview-row">
+                                <span class="row-label">Date:</span>
+                                <span class="row-val" id="previewDate">Today</span>
+                            </div>
+                            <div class="preview-row original-speech-row">
+                                <span class="row-label">Original Speech:</span>
+                                <span class="row-val speech-quote" id="previewSpeech">"Ramesh ge 500 udhari kotte"</span>
+                            </div>
+                        </div>
+
+                        <!-- Editable Fields (Hidden by default, shown when user clicks Edit) -->
+                        <div class="edit-inputs-card" id="editInputsCard" style="display: none;">
+                            <h4>Tweak Transaction Details</h4>
+                            <div class="edit-form-grid">
+                                <div class="edit-field">
+                                    <label>Amount (₹):</label>
+                                    <input type="number" step="any" id="editAmountInput" class="edit-input">
+                                </div>
+                                <div class="edit-field">
+                                    <label>Customer Name:</label>
+                                    <input type="text" id="editCustomerInput" class="edit-input">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn-cancel" id="btnCancelTx">CANCEL</button>
+                        <button type="button" class="btn-edit" id="btnEditTx">EDIT</button>
+                        <button type="button" class="btn-confirm" id="btnConfirmTx">
+                            <span>CONFIRM & SAVE</span>
+                            <span class="btn-arrow">✓</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CLARIFICATION NOTIFICATION MODAL -->
+            <div class="modal-overlay" id="clarifyModalOverlay">
+                <div class="clarify-modal-card">
+                    <div class="modal-header header-warning">
+                        <div class="modal-title-row">
+                            <span class="modal-icon">❓</span>
+                            <h3>Clarification Needed</h3>
+                        </div>
+                        <button type="button" class="modal-close-btn" id="closeClarifyBtn">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <p class="clarify-message" id="clarifyMessageText">Could not determine transaction amount. Please specify the amount in rupees.</p>
+                        <div class="original-speech-box">
+                            <span class="box-label">Your Speech:</span>
+                            <p class="speech-quote" id="clarifySpeechText">"Ramesh ge udhari kotte"</p>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn-confirm" id="btnClarifyRetry">TRY AGAIN (SPEAK)</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RECENT TRANSACTIONS TABLE SECTION -->
+            <section class="recent-tx-section">
+                <div class="section-header-row">
+                    <div class="section-title-wrap">
+                        <span class="section-icon">📜</span>
+                        <div>
+                            <h3 class="section-title">Recent Transactions & History</h3>
+                            <p class="section-subtitle">Real-time ledger entries saved to SQLite database • Port 3000</p>
+                        </div>
+                    </div>
+                    <button type="button" class="refresh-btn" id="refreshTxBtn" title="Refresh Feed">🔄 Refresh</button>
+                </div>
+
+                <!-- Transaction Type Filters -->
+                <div class="tx-filter-bar">
+                    <span class="filter-label">Filter:</span>
+                    <div class="filter-pills-wrap">
+                        <button type="button" class="tx-filter-btn active" data-filter="ALL">All Entries</button>
+                        <button type="button" class="tx-filter-btn" data-filter="SALE">Sales (ಮಾರಾಟ)</button>
+                        <button type="button" class="tx-filter-btn" data-filter="EXPENSE">Expenses (ಖರ್ಚು)</button>
+                        <button type="button" class="tx-filter-btn" data-filter="CREDIT_GIVEN">Credit / Udhari (ಉಧಾರಿ)</button>
+                        <button type="button" class="tx-filter-btn" data-filter="CREDIT_REPAID">Repayments (ಜಮಾ)</button>
+                    </div>
+                </div>
+
+                <div class="tx-table-card">
+                    <div class="table-responsive">
+                        <table class="tx-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Type</th>
+                                    <th>Details / Customer</th>
+                                    <th>Voice Input</th>
+                                    <th>Amount</th>
+                                    <th>Time</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="txTableBody">
+                                <tr>
+                                    <td colspan="7" class="empty-cell">Loading transactions...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="app-footer">
+            <p>VyapaarVoice • Multilingual Kirana Assistant • Powered by Web Speech API & Python Flask • Port 3000</p>
+        </footer>
+    </div>
+
+    <!-- Application Script -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory & Stock Management • Shree Lakshmi Provision Store</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- TOP NAVIGATION -->
+        <header class="top-nav">
+            <div class="nav-brand">
+                <div class="brand-logo">
+                    <span class="logo-mic">📦</span>
+                </div>
+                <div class="brand-info">
+                    <div class="brand-title-row">
+                        <h1 class="brand-name">VyapaarVoice</h1>
+                        <span class="version-tag">STOCK</span>
+                    </div>
+                    <p class="brand-sub">ದಾಸ್ತಾನು ನಿರ್ವಹಣೆ • Inventory & Stock Management</p>
+                </div>
+            </div>
+
+            <!-- Merchant Store Details -->
+            <div class="store-badge">
+                <div class="store-icon">🏪</div>
+                <div class="store-meta">
+                    <span class="store-name">Shree Lakshmi Provision Store</span>
+                    <span class="store-loc">📍 Mysuru, Karnataka</span>
+                </div>
+            </div>
+
+            <!-- Page Navigation Tabs -->
+            <nav class="nav-links">
+                <a href="/" class="nav-tab">🎙️ Dashboard</a>
+                <a href="/customers" class="nav-tab">👥 Customers & Khata</a>
+                <a href="/inventory" class="nav-tab active">📦 Inventory</a>
+                <a href="/settings" class="nav-tab">⚙️ Settings</a>
+            </nav>
+
+            <!-- System Connectivity Status -->
+            <div class="sys-status" id="systemStatus">
+                <span class="status-dot"></span>
+                <span class="status-text" id="statusText">Port 3000 • Online</span>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT CONTAINER -->
+        <main class="main-container">
+
+            <!-- INVENTORY KPI METRICS BANNER -->
+            <section class="metrics-grid">
+                <!-- Total Products -->
+                <div class="stat-card stat-sales">
+                    <div class="stat-header">
+                        <span class="stat-icon">📦</span>
+                        <span class="stat-badge badge-teal">Items</span>
+                    </div>
+                    <div class="stat-body">
+                        <span class="stat-title">Total Products</span>
+                        <h2 class="stat-value" id="valTotalProducts">0</h2>
+                    </div>
+                    <div class="stat-footer">
+                        <span class="stat-sub">ವಸ್ತುಗಳು • Active catalog items</span>
+                    </div>
+                </div>
+
+                <!-- Low Stock Alerts -->
+                <div class="stat-card stat-credit">
+                    <div class="stat-header">
+                        <span class="stat-icon">⚠️</span>
+                        <span class="stat-badge badge-rose" id="badgeLowStock">0 Alerts</span>
+                    </div>
+                    <div class="stat-body">
+                        <span class="stat-title">Low Stock Items</span>
+                        <h2 class="stat-value" id="valLowStockCount" style="color: #fb7185;">0</h2>
+                    </div>
+                    <div class="stat-footer">
+                        <span class="stat-sub">ಕಡಿಮೆ ಸ್ಟಾಕ್ • Below alert limit</span>
+                    </div>
+                </div>
+
+                <!-- Total Stock Valuation (Selling) -->
+                <div class="stat-card stat-expenses">
+                    <div class="stat-header">
+                        <span class="stat-icon">🏷️</span>
+                        <span class="stat-badge badge-green">Selling Value</span>
+                    </div>
+                    <div class="stat-body">
+                        <span class="stat-title">Stock Valuation</span>
+                        <h2 class="stat-value" id="valStockValuation">₹0.00</h2>
+                    </div>
+                    <div class="stat-footer">
+                        <span class="stat-sub">ಮೌಲ್ಯ • Total retail inventory value</span>
+                    </div>
+                </div>
+
+                <!-- Total Cost Valuation (Purchase) -->
+                <div class="stat-card stat-tx">
+                    <div class="stat-header">
+                        <span class="stat-icon">📊</span>
+                        <span class="stat-badge badge-amber">Cost Value</span>
+                    </div>
+                    <div class="stat-body">
+                        <span class="stat-title">Purchase Cost Value</span>
+                        <h2 class="stat-value" id="valCostValuation">₹0.00</h2>
+                    </div>
+                    <div class="stat-footer">
+                        <span class="stat-sub">ಖರೀದಿ ವೆಚ್ಚ • Capital invested in stock</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ACTION BAR & FILTERS -->
+            <section class="action-bar-card">
+                <div class="action-bar-left">
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="inventorySearchInput" class="search-input" placeholder="Search products (Rice, Sugar, Akki, Enne)..." autocomplete="off">
+                    </div>
+                    <div class="filter-group">
+                        <select id="categoryFilter" class="filter-select">
+                            <option value="ALL">All Categories</option>
+                        </select>
+                        <button type="button" class="chip-filter" id="btnFilterLowStock">
+                            ⚠️ Low Stock Only
+                        </button>
+                    </div>
+                </div>
+                <div class="action-bar-right">
+                    <button type="button" class="btn-primary" id="btnOpenAddProduct">
+                        <span>➕ Add Product</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- INVENTORY PRODUCTS TABLE -->
+            <section class="history-card">
+                <div class="history-header">
+                    <div class="history-title-row">
+                        <span class="history-icon">📋</span>
+                        <h3 class="history-title">Kirana Stock Registry</h3>
+                    </div>
+                    <span class="history-hint" id="tableRecordCount">Loading products...</span>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Product Name</th>
+                                <th>Category</th>
+                                <th>Available Stock</th>
+                                <th>Purchase Price</th>
+                                <th>Selling Price</th>
+                                <th>Min Alert</th>
+                                <th style="text-align: right;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventoryTableBody">
+                            <tr><td colspan="8" class="empty-cell">Loading inventory items...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <!-- ADD / EDIT PRODUCT MODAL -->
+        <div class="modal-overlay" id="productModalOverlay">
+            <div class="confirm-modal-card">
+                <div class="modal-header">
+                    <div class="modal-title-row">
+                        <span class="modal-icon">📦</span>
+                        <h3 id="productModalTitle">Add New Product</h3>
+                    </div>
+                    <button type="button" class="modal-close-btn" id="closeProductModal">&times;</button>
+                </div>
+
+                <div class="modal-body">
+                    <input type="hidden" id="editProductId" value="">
+                    
+                    <div class="input-form-group">
+                        <label for="prodName">Product Name (English) *</label>
+                        <input type="text" id="prodName" class="form-input" placeholder="e.g. Sona Masoori Rice" required>
+                    </div>
+
+                    <div class="input-form-group">
+                        <label for="prodKannadaName">Kannada Name (ಕನ್ನಡ ಹೆಸರು)</label>
+                        <input type="text" id="prodKannadaName" class="form-input" placeholder="e.g. ಸೋನಾ ಮಸೂರಿ ಅಕ್ಕಿ">
+                    </div>
+
+                    <div class="form-row" style="display: flex; gap: 12px;">
+                        <div class="input-form-group" style="flex: 1;">
+                            <label for="prodCategory">Category</label>
+                            <input type="text" id="prodCategory" class="form-input" placeholder="e.g. Grains, Oils, Dairy" value="General">
+                        </div>
+                        <div class="input-form-group" style="flex: 1;">
+                            <label for="prodUnit">Unit of Measure</label>
+                            <select id="prodUnit" class="form-input">
+                                <option value="kg">kg (ಕಿಲೋಗ್ರಾಂ)</option>
+                                <option value="litre">litre (ಲೀಟರ್)</option>
+                                <option value="packet">packet (ಪ್ಯಾಕೆಟ್)</option>
+                                <option value="piece">piece (ಪೀಸ್)</option>
+                                <option value="gram">gram (ಗ್ರಾಂ)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row" style="display: flex; gap: 12px;">
+                        <div class="input-form-group" style="flex: 1;">
+                            <label for="prodPurchasePrice">Purchase Cost (₹)</label>
+                            <input type="number" id="prodPurchasePrice" class="form-input" placeholder="0.00" step="0.5" min="0" value="0.00">
+                        </div>
+                        <div class="input-form-group" style="flex: 1;">
+                            <label for="prodSellingPrice">Selling Price (₹) *</label>
+                            <input type="number" id="prodSellingPrice" class="form-input" placeholder="0.00" step="0.5" min="0.5" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row" style="display: flex; gap: 12px;" id="rowInitialStock">
+                        <div class="input-form-group" style="flex: 1;">
+                            <label for="prodStockQty">Initial Available Stock</label>
+                            <input type="number" id="prodStockQty" class="form-input" placeholder="0" step="0.1" min="0" value="0">
+                        </div>
+                        <div class="input-form-group" style="flex: 1;">
+                            <label for="prodMinAlert">Low Stock Alert Limit</label>
+                            <input type="number" id="prodMinAlert" class="form-input" placeholder="5" step="0.5" min="0" value="5">
+                        </div>
+                    </div>
+
+                    <div class="input-form-group">
+                        <label for="prodAliases">Colloquial / Voice Aliases (comma-separated)</label>
+                        <input type="text" id="prodAliases" class="form-input" placeholder="e.g. rice,akki,chawal,sona masoori">
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancel" id="cancelProductBtn">Cancel</button>
+                    <button type="button" class="btn-confirm" id="saveProductBtn">Save Product</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUICK STOCK IN MODAL -->
+        <div class="modal-overlay" id="stockInModalOverlay">
+            <div class="confirm-modal-card">
+                <div class="modal-header">
+                    <div class="modal-title-row">
+                        <span class="modal-icon">➕</span>
+                        <h3>Stock In (ಸರಕು ಸೇರಿಸಿ)</h3>
+                    </div>
+                    <button type="button" class="modal-close-btn" id="closeStockInModal">&times;</button>
+                </div>
+
+                <div class="modal-body">
+                    <input type="hidden" id="stockInItemId" value="">
+                    
+                    <div class="preview-breakdown-card" style="margin-bottom: 16px;">
+                        <div class="preview-row">
+                            <span class="row-label">Product:</span>
+                            <span class="row-val font-semibold" id="stockInItemName">-</span>
+                        </div>
+                        <div class="preview-row">
+                            <span class="row-label">Current Stock:</span>
+                            <span class="row-val font-semibold" id="stockInCurrentQty">0</span>
+                        </div>
+                    </div>
+
+                    <div class="input-form-group">
+                        <label for="stockInQty">Quantity to Add *</label>
+                        <input type="number" id="stockInQty" class="form-input" placeholder="e.g. 20" step="0.5" min="0.1" required>
+                    </div>
+
+                    <div class="input-form-group">
+                        <label for="stockInCost">Purchase Unit Cost (₹)</label>
+                        <input type="number" id="stockInCost" class="form-input" placeholder="Cost per unit (optional)" step="0.5" min="0">
+                    </div>
+
+                    <div class="input-form-group">
+                        <label for="stockInNotes">Supplier / Delivery Notes</label>
+                        <input type="text" id="stockInNotes" class="form-input" placeholder="e.g. Mandi delivery, Mysore Wholesale">
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancel" id="cancelStockInBtn">Cancel</button>
+                    <button type="button" class="btn-confirm" id="confirmStockInBtn">Confirm Stock In</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUICK STOCK OUT MODAL -->
+        <div class="modal-overlay" id="stockOutModalOverlay">
+            <div class="confirm-modal-card">
+                <div class="modal-header">
+                    <div class="modal-title-row">
+                        <span class="modal-icon" style="color: #fb7185;">➖</span>
+                        <h3>Stock Out / Deduction</h3>
+                    </div>
+                    <button type="button" class="modal-close-btn" id="closeStockOutModal">&times;</button>
+                </div>
+
+                <div class="modal-body">
+                    <input type="hidden" id="stockOutItemId" value="">
+                    
+                    <div class="preview-breakdown-card" style="margin-bottom: 16px;">
+                        <div class="preview-row">
+                            <span class="row-label">Product:</span>
+                            <span class="row-val font-semibold" id="stockOutItemName">-</span>
+                        </div>
+                        <div class="preview-row">
+                            <span class="row-label">Available Stock:</span>
+                            <span class="row-val font-semibold" id="stockOutCurrentQty">0</span>
+                        </div>
+                    </div>
+
+                    <div class="input-form-group">
+                        <label for="stockOutQty">Quantity to Deduct *</label>
+                        <input type="number" id="stockOutQty" class="form-input" placeholder="e.g. 5" step="0.5" min="0.1" required>
+                    </div>
+
+                    <div class="input-form-group">
+                        <label for="stockOutReason">Reason for Deduction</label>
+                        <select id="stockOutReason" class="form-input">
+                            <option value="Damaged goods / Spoilage">Damaged goods / Spoilage (ಹಾಳಾದ ವಸ್ತುಗಳು)</option>
+                            <option value="Personal / Home consumption">Personal / Home consumption (ಮನೆ ಬಳಕೆ)</option>
+                            <option value="Shrinkage / Inventory discrepancy">Shrinkage / Inventory discrepancy (ಲೆಕ್ಕ ಹೊಂದಾಣಿಕೆ)</option>
+                            <option value="Return to supplier">Return to supplier (ಸರಬರಾಜುದಾರರಿಗೆ ವಾಪಸ್)</option>
+                        </select>
+                    </div>
+
+                    <div class="input-form-group">
+                        <label for="stockOutNotes">Additional Notes</label>
+                        <input type="text" id="stockOutNotes" class="form-input" placeholder="e.g. Bag torn in rain">
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancel" id="cancelStockOutBtn">Cancel</button>
+                    <button type="button" class="btn-confirm" id="confirmStockOutBtn" style="background: #e11d48;">Deduct Stock</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- STOCK MOVEMENTS HISTORY MODAL -->
+        <div class="modal-overlay" id="movementModalOverlay">
+            <div class="confirm-modal-card" style="max-width: 650px;">
+                <div class="modal-header">
+                    <div class="modal-title-row">
+                        <span class="modal-icon">📜</span>
+                        <h3 id="movementModalTitle">Stock Movement History</h3>
+                    </div>
+                    <button type="button" class="modal-close-btn" id="closeMovementModal">&times;</button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="table-responsive" style="max-height: 380px; overflow-y: auto;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Type</th>
+                                    <th>Qty</th>
+                                    <th>Prev Stock</th>
+                                    <th>New Stock</th>
+                                    <th>Notes</th>
+                                </tr>
+                            </thead>
+                            <tbody id="movementTableBody">
+                                <tr><td colspan="6" class="empty-cell">Loading history...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancel" id="dismissMovementBtn">Close</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- DELETE PRODUCT CONFIRMATION MODAL -->
+        <div class="modal-overlay" id="deleteProductModalOverlay">
+            <div class="confirm-modal-card" style="max-width: 440px;">
+                <div class="modal-header">
+                    <div class="modal-title-row">
+                        <span class="modal-icon" style="color: #fb7185;">🗑️</span>
+                        <h3>Confirm Product Deletion</h3>
+                    </div>
+                    <button type="button" class="modal-close-btn" id="closeDeleteProductModal">&times;</button>
+                </div>
+
+                <div class="modal-body">
+                    <input type="hidden" id="deleteProductId" value="">
+                    <p style="color: var(--text-white); margin-bottom: 12px;">Are you sure you want to delete <strong id="deleteProductName"></strong> from the inventory catalog?</p>
+                    <p style="color: var(--text-muted); font-size: 0.85rem;">This action will remove the product and its stock history. Existing sales receipts remain intact.</p>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancel" id="cancelDeleteProductBtn">Cancel</button>
+                    <button type="button" class="btn-confirm" id="confirmDeleteProductBtn" style="background: #e11d48;">Delete Product</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TOAST NOTIFICATION CONTAINER -->
+        <div class="toast-container" id="toastContainer"></div>
+
+    </div>
+
+    <!-- Inventory Controller Script -->
+    <script src="/static/js/inventory.js"></script>
+</body>
+</html>
